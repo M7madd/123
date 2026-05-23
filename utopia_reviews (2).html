@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reviews — Online Job Orientation Course · Utopia Akademie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f3ef;
+    --surface: #ffffff;
+    --surface2: #ede9e3;
+    --border: rgba(0,0,0,0.09);
+    --text: #1a1714;
+    --muted: #7a756f;
+    --hint: #b0aaa3;
+    --gold: #a07828;
+    --gold-dim: rgba(160,120,40,0.1);
+    --teal: #0e7a52;
+    --teal-dim: rgba(14,122,82,0.1);
+    --red: #c0392b;
+    --accent: #a07828;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .header {
+    padding: 3rem 2rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  h1 span { color: var(--gold); }
+
+  /* ── Score block ── */
+  .score-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .score-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 400;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .score-meta { display: flex; flex-direction: column; gap: 4px; }
+  .score-stars { font-size: 22px; color: var(--gold); letter-spacing: 2px; }
+  .score-label { font-size: 13px; color: var(--muted); }
+
+  /* Star distribution bars */
+  .dist { display: flex; flex-direction: column; gap: 5px; min-width: 180px; }
+  .dist-row { display: flex; align-items: center; gap: 8px; }
+  .dist-lbl { font-size: 12px; color: var(--muted); width: 24px; text-align: right; flex-shrink: 0; }
+  .dist-track { flex: 1; height: 5px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+  .dist-fill { height: 100%; border-radius: 3px; background: var(--gold); }
+  .dist-val { font-size: 11px; color: var(--hint); min-width: 24px; }
+
+  /* Monthly pill row */
+  .month-strip {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+    padding-bottom: 1rem;
+  }
+  .month-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 4px 14px;
+    font-size: 12px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .15s;
+    white-space: nowrap;
+  }
+  .month-pill:hover, .month-pill.active {
+    background: var(--gold-dim);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .month-pill .cnt {
+    background: var(--surface2);
+    border-radius: 99px;
+    padding: 0 6px;
+    font-size: 10px;
+    margin-right: 4px;
+  }
+
+  /* ── Controls ── */
+  .controls {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem 1rem;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .search-wrap {
+    flex: 1;
+    min-width: 200px;
+    position: relative;
+  }
+  .search-wrap svg {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+  input[type=search] {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 38px 9px 14px;
+    font-size: 13px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: border-color .15s;
+  }
+  input[type=search]:focus { border-color: var(--gold); }
+  input[type=search]::placeholder { color: var(--hint); }
+
+  .filter-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .filt {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 12px;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all .15s;
+  }
+  .filt:hover { border-color: rgba(0,0,0,0.2); color: var(--text); }
+  .filt.active { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
+
+  /* Result count */
+  .result-count {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem .75rem;
+    font-size: 12px;
+    color: var(--hint);
+  }
+
+  /* ── Grid ── */
+  .grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color .15s, transform .15s;
+    animation: fadeUp .3s ease both;
+  }
+  .card:hover {
+    border-color: rgba(201,168,76,.25);
+    transform: translateY(-2px);
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .av {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    flex-shrink: 0;
+    letter-spacing: .02em;
+  }
+  .card-name-wrap { flex: 1; min-width: 0; }
+  .card-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .card-date { font-size: 11px; color: var(--hint); }
+
+  .card-stars { font-size: 14px; letter-spacing: 1px; }
+  .star-gold { color: var(--gold); }
+  .star-empty { color: var(--hint); }
+
+  .verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 10px;
+    color: var(--teal);
+    background: var(--teal-dim);
+    border-radius: 99px;
+    padding: 2px 8px;
+    flex-shrink: 0;
+  }
+
+  .card-text {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+    flex: 1;
+  }
+  .card-text.empty { color: var(--hint); font-style: italic; }
+
+  /* No results */
+  .no-results {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .no-results svg { display: block; margin: 0 auto 1rem; opacity: .3; }
+
+  /* Pagination */
+  .pagination {
+    max-width: 1100px;
+    margin: 0 auto 3rem;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .pg-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 18px;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all .15s;
+  }
+  .pg-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+  .pg-btn:disabled { opacity: .35; cursor: default; }
+  .pg-info { font-size: 13px; color: var(--hint); }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    font-size: 12px;
+    color: var(--hint);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* ── Mobile & Tablet ── */
+  @media (max-width: 768px) {
+    .header { padding: 1.5rem 1rem 1rem; }
+    .header-top { flex-direction: column; gap: 1rem; }
+    .score-block {
+      width: 100%;
+      padding: 1rem;
+      gap: 1rem;
+      flex-wrap: nowrap;
+    }
+    .score-num { font-size: 42px; }
+    .score-stars { font-size: 18px; }
+    .dist { min-width: 0; flex: 1; }
+    .month-strip {
+      gap: 6px;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: .75rem;
+      scrollbar-width: none;
+    }
+    .month-strip::-webkit-scrollbar { display: none; }
+    .month-pill { font-size: 11px; padding: 4px 10px; flex-shrink: 0; }
+    .controls {
+      padding: 1rem 1rem .75rem;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .search-wrap { min-width: unset; width: 100%; }
+    input[type=search] { font-size: 16px; }
+    .filter-btns {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .filt { text-align: center; padding: 8px 6px; font-size: 12px; }
+    .result-count { padding: 0 1rem .5rem; }
+    .grid {
+      padding: 0 1rem 3rem;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .card { padding: .9rem 1rem; }
+    .card-name { font-size: 13px; }
+    .card-text { font-size: 13px; }
+    .pagination { padding: 0 1rem; gap: 8px; }
+    .pg-btn { padding: 8px 14px; font-size: 13px; }
+    .pg-info { font-size: 12px; text-align: center; width: 100%; order: -1; }
+    footer { padding: 1.25rem 1rem; }
+  }
+
+  @media (max-width: 400px) {
+    .score-block { flex-direction: column; align-items: flex-start; }
+    .dist { width: 100%; }
+    .filter-btns { grid-template-columns: repeat(4, 1fr); }
+    h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="brand">Utopia Akademie</div>
+      <h1>Online Job Orientation <span>Reviews</span></h1>
+    </div>
+    <div class="score-block">
+      <div>
+        <div class="score-num">4.54</div>
+        <div class="score-meta">
+          <div class="score-stars">★★★★½</div>
+          <div class="score-label">193 customer reviews</div>
+        </div>
+      </div>
+      <div class="dist" id="dist-bars"></div>
+    </div>
+  </div>
+  <div class="month-strip" id="month-strip"></div>
+</div>
+
+<div class="controls">
+  <div class="search-wrap">
+    <input type="search" id="search" placeholder="ابحث بالاسم أو النص..." oninput="applyFilters()" />
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+  </div>
+  <div class="filter-btns">
+    <button class="filt active" onclick="setStarFilter(0,this)">الكل</button>
+    <button class="filt" onclick="setStarFilter(5,this)">5 ★</button>
+    <button class="filt" onclick="setStarFilter(4,this)">4 ★</button>
+    <button class="filt" onclick="setStarFilter(3,this)">3 ★</button>
+    <button class="filt" onclick="setStarFilter(2,this)">2 ★</button>
+    <button class="filt" onclick="setStarFilter(1,this)">1 ★</button>
+    <button class="filt" onclick="setStarFilter(-1,this)">✓ موثّق</button>
+  </div>
+</div>
+<div class="result-count" id="result-count"></div>
+
+<div class="grid" id="grid"></div>
+<div class="pagination" id="pagination"></div>
+
+<footer>
+  <a href="https://utopiaakademie.com/product/online-job-orientation-course/" target="_blank">utopiaakademie.com</a>
+  &nbsp;·&nbsp; جميع الريفيوهات مأخوذة من الصفحة الرسمية للمنتج
+</footer>
+
+<script>
+const REVIEWS = [
+  {name:"Mohamed",date:"2025-04-23",stars:3,text:"Good",verified:false},
+  {name:"Hagar Mohamed Abass",date:"2025-04-30",stars:5,text:"Perfect and professional",verified:false},
+  {name:"mohamed abdo El saqa",date:"2025-05-04",stars:5,text:"I am a student in the Faculty of Pharmacy, Kafrelsheikh University, fourth level. I want to have the opportunity to train in this for-profit organization in the field of pharmaceuticals.",verified:false},
+  {name:"Antonious Amir Nagy",date:"2025-05-04",stars:5,text:".",verified:false},
+  {name:"Veronia sameh halim",date:"2025-05-04",stars:5,text:"…..",verified:true},
+  {name:"Selvia Mamdouh Zakaria",date:"2025-05-04",stars:5,text:"Perfect",verified:false},
+  {name:"Selvia Mamdouh Zakaria",date:"2025-05-04",stars:5,text:"Very good",verified:false},
+  {name:"Soha Mohamed fathy farag",date:"2025-05-04",stars:3,text:"Good",verified:false},
+  {name:"Esraa sayed kamal Ibrahim",date:"2025-05-04",stars:5,text:"Extremely excited for this course",verified:false},
+  {name:"Aghathon",date:"2025-05-04",stars:5,text:"No review",verified:false},
+  {name:"Selvia Mamdouh Zakaria",date:"2025-05-04",stars:5,text:"Excellent",verified:false},
+  {name:"Shery Yakob Botros",date:"2025-05-04",stars:5,text:".",verified:false},
+  {name:"Aghathon",date:"2025-05-04",stars:5,text:"No review",verified:false},
+  {name:"Rana Emad Fawzy",date:"2025-05-04",stars:5,text:".",verified:false},
+  {name:"Salma Mahmoud Mohamed Bassyouny",date:"2025-05-04",stars:5,text:"5",verified:false},
+  {name:"محمود عادل فتحي",date:"2025-05-04",stars:3,text:"Good",verified:false},
+  {name:"Haya Hamdi",date:"2025-05-04",stars:5,text:"Haya Hamdi",verified:false},
+  {name:"Rana Emad",date:"2025-05-04",stars:5,text:"Good",verified:false},
+  {name:"Shery Yakob Botros",date:"2025-05-04",stars:5,text:". .",verified:false},
+  {name:"Shery Yakob Botros",date:"2025-05-04",stars:5,text:".m",verified:false},
+  {name:"Omima Saeid Mahmoud Ali",date:"2025-05-04",stars:5,text:"I'm excited to start this course! It looks very promising and I hope it will give me valuable insights into the pharmacist career path. I haven't taken the course yet, but it looks very interesting and relevant to my future career. Looking forward to learning from it!",verified:false},
+  {name:"Omima Saeid Mahmoud Ali",date:"2025-05-04",stars:5,text:"I'm excited to start this course! It looks very promising and I hope it will give me valuable insights into the pharmacist career path. I haven't taken the course yet, but it looks very interesting and relevant to my future career.",verified:false},
+  {name:"Doha Mohamed faik",date:"2025-05-04",stars:5,text:"Anti Cancer drugs",verified:false},
+  {name:"Shams Abdelaal Mohammed",date:"2025-05-04",stars:3,text:"Course page link",verified:false},
+  {name:"Mo'men ahmed said elkherbawy",date:"2025-05-04",stars:5,text:"Good idea in training pharmacists and preparing them for malpractice",verified:false},
+  {name:"Mo'men ahmed said elkherbawy",date:"2025-05-04",stars:5,text:"Good idea in training pharmacists and preparing them for the job market",verified:false},
+  {name:"Mo'men ahmed said elkherbawy",date:"2025-05-04",stars:5,text:"Good idea in training pharmacists and preparing them for practice",verified:false},
+  {name:"Ahmed Sami Hassan Mohamed",date:"2025-05-05",stars:5,text:".",verified:false},
+  {name:"Mariem Ashraf Awad Allah Saad",date:"2025-05-05",stars:5,text:"I'm a student in the third level of special Biochemistry program Faculty of Science Ain Shams University. Please, let me try to get a new experience in quality control and quality assurance department, As I'm an expert in laboratory analysis.",verified:false},
+  {name:"Sohaila hemdan masoud",date:"2025-05-05",stars:5,text:"I'm pharmacist I'm interested to know about quality control and quality assurance",verified:false},
+  {name:"Asmaa Khalil Abbas Morsy",date:"2025-05-05",stars:5,text:"This course was exactly what I didn't know I needed! Utopia Pharmaceuticals has done an amazing job creating a simulation that brings pharmacy career options to life — whether clinical, industry, marketing, or regulatory, I got a real feel for each path. What made it stand out is how interactive and practical the experience was. It wasn't just lectures — it was decision-making, challenges, and real-world scenarios that helped me discover where I truly belong in the field.",verified:false},
+  {name:"Mahmoud Mohamed Awaad",date:"2025-05-06",stars:5,text:".",verified:false},
+  {name:"Reem Esamelden salah",date:"2025-05-06",stars:5,text:"I want to join your summer training.",verified:false},
+  {name:"Sondos Fathy Hanafe",date:"2025-05-11",stars:3,text:"..",verified:false},
+  {name:"Sondos Fathy Hanafe",date:"2025-05-11",stars:2,text:"I am so excited for this courses",verified:false},
+  {name:"Waleed Wissa",date:"2025-05-13",stars:5,text:"Looking forward to this promising course! A great opportunity to explore the pharmaceutical career fields and gain practical experience",verified:false},
+  {name:"Amr Ahmed Elsayed",date:"2025-05-14",stars:5,text:"..",verified:false},
+  {name:"Mariam Essam",date:"2025-05-14",stars:2,text:"…",verified:false},
+  {name:"Julie Emil",date:"2025-05-14",stars:5,text:"..",verified:false},
+  {name:"aya",date:"2025-05-14",stars:1,text:"bbv",verified:false},
+  {name:"Abdelrhaman Tarek",date:"2025-05-14",stars:5,text:"No",verified:false},
+  {name:"Abdelrhaman",date:"2025-05-14",stars:5,text:"No",verified:false},
+  {name:"Mohamed Mahmoud khedr",date:"2025-05-14",stars:4,text:"Good",verified:false},
+  {name:"Demiana Yousry",date:"2025-05-14",stars:3,text:"..",verified:false},
+  {name:"Merna atef danial",date:"2025-05-14",stars:5,text:".",verified:false},
+  {name:"Sara medhat",date:"2025-05-14",stars:5,text:".",verified:false},
+  {name:"Sara samir mounir",date:"2025-05-14",stars:4,text:"..",verified:false},
+  {name:"Safeya afifi",date:"2025-05-14",stars:5,text:"Excellent",verified:false},
+  {name:"Sandy Raafat",date:"2025-05-14",stars:5,text:"..",verified:false},
+  {name:"marina shenouda azmy",date:"2025-05-14",stars:5,text:"I'm excited to start the Pharmacist Career Pathway Simulation Course at Utopia Akademie. I look forward to gaining practical knowledge about the pharmaceutical field, exploring different career paths, and building real-world marketing experience.",verified:false},
+  {name:"Sandy Raafat",date:"2025-05-14",stars:5,text:"…",verified:false},
+  {name:"Mohammed Walid Awad",date:"2025-05-14",stars:3,text:"I want to join to this course to qualify my self to have opportunities to work in UTOPIA",verified:false},
+  {name:"Sandy Raafat",date:"2025-05-14",stars:5,text:"I am currently pursuing a Bachelor's degree in Business Administration with a major in Accounting. I am very interested in joining utopia academy for a summer internship.",verified:false},
+  {name:"Miran Mohamed Eid",date:"2025-05-14",stars:4,text:"I need to learn about marketing and sales",verified:false},
+  {name:"Beshoy Elkes Antonios",date:"2025-05-14",stars:5,text:"I'm very interested in the training opportunity at a pharmaceutical company, as I have a strong passion for business and a constant desire to develop myself.",verified:false},
+  {name:"Saeed Ahmed fouad",date:"2025-05-14",stars:5,text:"Excellent",verified:false},
+  {name:"Saeed Ahmed fouad",date:"2025-05-14",stars:5,text:"Very good",verified:false},
+  {name:"Heba sameh abdel gawad",date:"2025-05-14",stars:3,text:".",verified:false},
+  {name:"Mahmoud Ahmed Hafez",date:"2025-05-19",stars:5,text:"Very good",verified:false},
+  {name:"Mahmoud Ahmed Hafez",date:"2025-05-19",stars:5,text:"Good",verified:false},
+  {name:"Marwan",date:"2025-05-19",stars:5,text:"It's pleasure to practice our career with big reputed company like utopia",verified:false},
+  {name:"Marwan",date:"2025-05-19",stars:4,text:"It's pleasure to practice our career with big reputed company like yours.",verified:false},
+  {name:"Abdelrahman Shokry",date:"2025-05-23",stars:5,text:"This is good chance to develop pharmacy",verified:false},
+  {name:"Antounus shokry gad",date:"2025-05-23",stars:3,text:"Clinical pharmacist student. I have been working in a pharmacy for 4 years.",verified:false},
+  {name:"Antounus shokry gad",date:"2025-05-23",stars:4,text:"Clinical pharmacist student. I have been working in a pharmacy for 4 years. I hope to be accepted into this course so that I can benefit from your great experience.",verified:false},
+  {name:"mohamed Hamdy",date:"2025-05-23",stars:5,text:"I am motivated to join with you",verified:false},
+  {name:"Abdelrahman Tarek Abdelrahman",date:"2025-05-23",stars:5,text:".",verified:false},
+  {name:"Ahmed Mohamed Mohamed Ali Elmahdy",date:"2025-05-24",stars:4,text:"..",verified:false},
+  {name:"محمد عادل ابراهيم شعبان",date:"2025-05-24",stars:4,text:"جيد جدا مرتفع",verified:false},
+  {name:"Abdalrhman Mamdouh",date:"2025-05-24",stars:5,text:"Very good",verified:false},
+  {name:"Aya Ahmed El-Mutawali",date:"2025-05-24",stars:5,text:"Good",verified:false},
+  {name:"Ola Ibrahim",date:"2025-05-25",stars:4,text:"Amazing",verified:false},
+  {name:"Menna Hamdy Ali shalaan",date:"2025-05-25",stars:5,text:"No things",verified:false},
+  {name:"Menna Hamdy Ali shalaan",date:"2025-05-25",stars:5,text:"I heard about it before",verified:false},
+  {name:"Mohamed Refaat Shaban",date:"2025-05-25",stars:5,text:"Training",verified:false},
+  {name:"Mohamed Refaat Shaban",date:"2025-05-25",stars:4,text:"Training in utopia akademie",verified:false},
+  {name:"Amir Nabil Gerges",date:"2025-05-25",stars:5,text:"I am looking for join to quality assurance training",verified:true},
+  {name:"Amir Nabil Gerges",date:"2025-05-25",stars:5,text:"I am looking for join to quality assurance training",verified:true},
+  {name:"Ahmed Khourshed ali",date:"2025-05-25",stars:4,text:"Looking for join to quality assurance training",verified:true},
+  {name:"Amir Nabil Gergea",date:"2025-05-25",stars:5,text:"I am looking for join to quality assurance training",verified:true},
+  {name:"Omar Ashraf Helmy",date:"2025-05-26",stars:4,text:"I found the Pharmacist Career Pathway Simulation Course to be an insightful and practical experience. It helped me understand various career options within pharmacy and provided real-world scenarios that enhanced my clinical and decision-making skills.",verified:false},
+  {name:"Mohamed hasanin",date:"2025-05-26",stars:5,text:"Nice",verified:false},
+  {name:"Ebtihal Waleed",date:"2025-05-26",stars:5,text:"Utopia Pharmaceuticals is well-known for its strong presence in the Egyptian pharmaceutical market. I appreciate how the company focuses on both high-quality products and continuous development.",verified:false},
+  {name:"Doha Mostafa Tawfik",date:"2025-05-27",stars:5,text:".",verified:false},
+  {name:"Ahmed essam Mohamed",date:"2025-05-27",stars:5,text:"No",verified:false},
+  {name:"Nada hany",date:"2025-05-27",stars:5,text:"I really want to be a part of this community",verified:false},
+  {name:"Mohamed Morsey Turkey",date:"2025-05-27",stars:4,text:".",verified:false},
+  {name:"Olivia Nady",date:"2025-05-27",stars:5,text:"So excited",verified:false},
+  {name:"Olivia Nady",date:"2025-05-27",stars:5,text:"So excited to participate in utopia course",verified:false},
+  {name:"Olivia Nady",date:"2025-05-27",stars:5,text:"So excited to share in UTOPIA course",verified:false},
+  {name:"Olivia Nady",date:"2025-05-27",stars:4,text:"So excited to share in Utopia course",verified:false},
+  {name:"Ibrahim Salah Abdel fattah",date:"2025-05-27",stars:5,text:"Very good",verified:false},
+  {name:"Abdulrahman Mohammed Etman",date:"2025-05-27",stars:1,text:"It will be an exceptional journey, God willing. I am very optimistic about that.",verified:false},
+  {name:"Amr gamal Reda",date:"2025-05-27",stars:5,text:"No review",verified:true},
+  {name:"Mohamed Hosny Farid",date:"2025-05-27",stars:5,text:"Very good",verified:false},
+  {name:"Amr gamal Reda",date:"2025-05-27",stars:3,text:"I am currently training at a pharmacy, and this is my first time applying to a pharmaceutical manufacturing company. I have a strong interest in the pharmaceutical industry and am eager to gain practical experience.",verified:true},
+  {name:"Amr gamal Reda",date:"2025-05-27",stars:5,text:"I would be truly grateful for the opportunity to be accepted into this training, as it would help me expand my skills in the field of pharmaceutical production.",verified:true},
+  {name:"Osama Ahmed Gomaa Ghanem",date:"2025-05-27",stars:5,text:"10/10",verified:false},
+  {name:"Osama Ahmed Gomaa Ghanem",date:"2025-05-27",stars:5,text:"10",verified:false},
+  {name:"Osama Ahmed Gomaa Ghanem",date:"2025-05-27",stars:5,text:"Production",verified:false},
+  {name:"Shrook Adham Abd Elsalam Mohamed Elnasharty",date:"2025-05-27",stars:5,text:"دي اول مرة انزل تدريب لاني لسه ف اولى صيدلة بس اتمني اكون ببدا كاريري معاكم و اخد فرص للعمل بعد الكورس لانكم شركة متميزة",verified:false},
+  {name:"Esraa Fathy shaker",date:"2025-05-27",stars:5,text:".",verified:false},
+  {name:"Esraa Fathy shaker",date:"2025-05-27",stars:5,text:"Utopia is a large and very successful company and I hope to get a chance to training on it.",verified:false},
+  {name:"Mohamed Salah hegazy",date:"2025-05-27",stars:5,text:"I want to improve my skills",verified:false},
+  {name:"شادي شعبان فتحي",date:"2025-05-27",stars:5,text:"شادي شعبان فتحي",verified:false},
+  {name:"Sameha roshdy Ibrahim",date:"2025-05-27",stars:5,text:"Very good",verified:false},
+  {name:"Kyrollos Khalil",date:"2025-05-27",stars:5,text:"A company that always strives for progress and excellence and provides the best pharmaceutical products.",verified:false},
+  {name:"Youssef Ahmed Abdel fattah",date:"2025-05-27",stars:5,text:"I would like to train at Utopia to increase my knowledge as a pharmacist, and I need help with this.",verified:false},
+  {name:"Ahmed Gamil",date:"2025-05-28",stars:3,text:"Senior pharmacy student at level 5. Passionate about marketing and sales, seeking an internship as a Medical Representative to leverage my extensive Knowledge in pharmacology and strong interpersonal skills.",verified:false},
+  {name:"Iraqi farag Mohamed",date:"2025-05-28",stars:5,text:"كليه علوم — الفرقه الثالثه — قسم كيمياء تطبيقيه صناعيه",verified:true},
+  {name:"Amira Mosad Abdelfattah",date:"2025-05-28",stars:5,text:"Utopia is a fantastic and wonderful company that I hope to join and practice in to have a good experience",verified:false},
+  {name:"Hamas Elghtwary",date:"2025-05-28",stars:5,text:"…",verified:false},
+  {name:"Hamas Elghtwary",date:"2025-05-28",stars:5,text:"Perfect",verified:false},
+  {name:"Jawed Abo alwfa",date:"2025-05-29",stars:5,text:"Looking to join (jawedaboalwfa@gmail.com)",verified:false},
+  {name:"Amir",date:"2025-05-29",stars:5,text:"Internship",verified:true},
+  {name:"Mohammed Emad El din Saber Hamed",date:"2025-06-02",stars:5,text:".",verified:false},
+  {name:"Mohammed Emad El din Saber Hamed",date:"2025-06-02",stars:5,text:"…",verified:false},
+  {name:"Mina gamal",date:"2025-06-02",stars:5,text:"…",verified:false},
+  {name:"Ebraam",date:"2025-06-02",stars:5,text:"Hello, It's my pleasure to join utopia training to learn more and have experience",verified:false},
+  {name:"Ahmed Ahmed Osman",date:"2025-06-03",stars:5,text:".",verified:true},
+  {name:"Shimaa mohamed haroun",date:"2025-06-06",stars:5,text:"5star",verified:false},
+  {name:"Manar Saad Atiia",date:"2025-06-09",stars:4,text:".",verified:false},
+  {name:"Madlen Osama Samir",date:"2025-06-11",stars:4,text:"Excellent",verified:false},
+  {name:"Hoyatem Altayeb Bakheet abbas",date:"2025-06-13",stars:4,text:"yah",verified:false},
+  {name:"Omar Mahmoud Mohamed Khattab",date:"2025-06-20",stars:5,text:"Fourth year, pharmacy, at Middle East University in Jordan",verified:false},
+  {name:"Mohammed Sameh Mohammed Ahmed Jaheen",date:"2025-06-22",stars:4,text:"Junior undergraduate student specializing in Microbiology and Biochemistry. Possesses hands-on experience working in both microbiology and biochemistry laboratories.",verified:false},
+  {name:"Radwa Araby Sayed",date:"2025-06-24",stars:3,text:"It is the best forever",verified:false},
+  {name:"Hend Waleed Abada",date:"2025-06-24",stars:5,text:"Good",verified:false},
+  {name:"Hend Waleed Abada",date:"2025-06-24",stars:4,text:"Excellent",verified:false},
+  {name:"Shimaa Fayez Ali Eid Hassan",date:"2025-06-24",stars:4,text:"I'm excited to gain valuable knowledge and hands-on experience that will help me grow in the pharmaceutical field.",verified:false},
+  {name:"Shimaa Fayez Ali Eid Hassan",date:"2025-06-24",stars:4,text:"Hoping this course will be a strong step forward in my career path.",verified:false},
+  {name:"Shimaa Fayez Ali Eid Hassan",date:"2025-06-24",stars:4,text:"I'm excited to gain valuable knowledge and hands-on experience.",verified:false},
+  {name:"Reham Gaber Abdelrahman",date:"2025-06-24",stars:3,text:".",verified:false},
+  {name:"Reham Gaber Abdelrahman",date:"2025-06-24",stars:2,text:".",verified:false},
+  {name:"Reham Gaber Abdelrahman",date:"2025-06-24",stars:2,text:"Challenge.",verified:false},
+  {name:"Reham Gaber Abdelrahman",date:"2025-06-24",stars:4,text:"I haven't tried any of the courses yet, but the platform looks professional and well-organized. I'm looking forward to exploring more.",verified:false},
+  {name:"Nada Esam Abdelrhman Ibrahim",date:"2025-06-25",stars:5,text:"Sales, marketing",verified:false},
+  {name:"Mohammed Khaled abdellatif eldeeb",date:"2025-06-25",stars:5,text:".",verified:false},
+  {name:"Maryam Ramadan",date:"2025-06-25",stars:4,text:"………",verified:false},
+  {name:"شهد محمود الشحات احمد",date:"2025-06-25",stars:5,text:"انا طب بيطري فرقه تالته عين شمس وحابه اتدرب تبع شركتكم",verified:false},
+  {name:"شهد محمود الشحات احمد",date:"2025-06-25",stars:3,text:"انا طب بيطري عين شمس فرقه تالته",verified:false},
+  {name:"Merna Raoof Nazmy",date:"2025-06-25",stars:2,text:".",verified:false},
+  {name:"Ahmed Ayman Ahmed Ismail",date:"2025-06-25",stars:5,text:"Looking forward to be a part in utopia family",verified:false},
+  {name:"Sameh Shoieb",date:"2025-06-26",stars:5,text:".",verified:false},
+  {name:"Elham Abdallah Abdelfadeel Tawash",date:"2025-06-26",stars:5,text:"Great company",verified:false},
+  {name:"Shahd Mohamed abdelazez",date:"2025-06-29",stars:5,text:"Nothing",verified:true},
+  {name:"Shahd Mohamed abdelazez",date:"2025-06-29",stars:5,text:"The best course I have it",verified:true},
+  {name:"Fatma Elsokary",date:"2025-06-29",stars:5,text:"No",verified:false},
+  {name:"Mohamed WALID",date:"2025-06-29",stars:5,text:"EXCELLENT",verified:false},
+  {name:"ميار علي",date:"2025-06-30",stars:5,text:"..",verified:false},
+  {name:"Rawan Adel Younis Mohamed",date:"2025-06-30",stars:1,text:"…..",verified:false},
+  {name:"Eman reda",date:"2025-06-30",stars:5,text:"Perfect academi",verified:false},
+  {name:"Caren",date:"2025-06-30",stars:5,text:"Perfect 10/10",verified:false},
+  {name:"Nancy Nader Noshy fahmi",date:"2025-06-30",stars:3,text:"Is very good",verified:false},
+  {name:"Nancy Nader Noshy fahmi",date:"2025-06-30",stars:3,text:"I think Is very good and have many advantages",verified:false},
+  {name:"Abdelrahman Elzoghby",date:"2025-06-30",stars:5,text:"Need to improve skills in medical rep field and when I graduated I hope to work with utopia team.",verified:false},
+  {name:"Mahmoud Ayman",date:"2025-06-30",stars:5,text:"Joining Utopia Pharmaceuticals as a trainee would be a valuable opportunity for me to gain real-world experience in the pharmaceutical field.",verified:false},
+  {name:"Mohrail Sarhan Shawki Habeb",date:"2025-06-30",stars:5,text:"Looking forward to learning and growing within such a reputable company, to become a successful and professional Medical Representative.",verified:false},
+  {name:"Mohamed khaled matarawy abdalghany",date:"2025-07-01",stars:5,text:"I want to enhance my experience in pharmaceutical sales and I would be honored to gain this experience from a leading company like Utopia",verified:false},
+  {name:"Hajar Nasser Shalaby",date:"2025-07-01",stars:3,text:"قرأت ان الشركة بتقدم فرص شغل للصيادلة وبتعلمهم بطريقة احترافيه",verified:false},
+  {name:"Hajar Nasser Shalaby",date:"2025-07-01",stars:5,text:"10",verified:false},
+  {name:"Mohamed Raffat Badi Eid",date:"2025-07-02",stars:5,text:"فوق الممتاز",verified:false},
+  {name:"Toka",date:"2025-07-03",stars:5,text:"I'm excited to join a company where I can grow, contribute to the team, and represent innovative products that make a difference.",verified:false},
+  {name:"Nouran Bassem",date:"2025-07-06",stars:5,text:"Idk",verified:false},
+  {name:"Fatma Hatem",date:"2025-07-06",stars:5,text:"Good",verified:false},
+  {name:"مياده محمد السيد على احمد",date:"2025-07-08",stars:5,text:"شركه لطيفه جدا",verified:true},
+  {name:"Rewan AbdElkader AbdElrhaman",date:"2025-07-08",stars:4,text:"I want to take this course to gain experience that I can benefit from after graduation.",verified:false},
+  {name:"زينب محمد خيري منصور",date:"2025-07-08",stars:5,text:"Gain new experience",verified:false},
+  {name:"زينب محمد خيري منصور",date:"2025-07-08",stars:5,text:"Learning new things",verified:false},
+  {name:"زينب محمد خيري منصور",date:"2025-07-08",stars:5,text:"Get information to help me in future",verified:false},
+  {name:"زينب محمد خيري منصور",date:"2025-07-08",stars:5,text:"Gaining new experience about my career",verified:false},
+  {name:"Mohammed Sameh Mohammed Ahmed Jaheen",date:"2025-07-09",stars:3,text:"It's okay",verified:false},
+  {name:"Ahmed",date:"2025-07-11",stars:5,text:"Very good",verified:true},
+  {name:"مياده محمد السيد على احمد",date:"2025-07-13",stars:5,text:"يسرنى جدا أتقدم للتدريب مع الشركه جدا",verified:false},
+  {name:"Alaa Taher Abderahman",date:"2025-07-13",stars:5,text:"I'm looking forward to joining this training. I believe it will be a valuable opportunity to gain practical experience and improve my skills.",verified:true},
+  {name:"Alaa Taher Abderahman",date:"2025-07-13",stars:5,text:"Joining this training is a great chance for me to gain hands-on experience and grow professionally. I'm ready to learn and apply new skills in real-world settings.",verified:true},
+  {name:"Alaa Taher Abderahman",date:"2025-07-13",stars:5,text:"This training seems very promising. I'm looking forward to learning useful skills and benefiting from the experience.",verified:true},
+  {name:"Alaa Taher Abderahman",date:"2025-07-13",stars:5,text:"I'm very excited to start the Pharmacist Career Pathway Simulation Course. It looks like a great opportunity to understand real pharmacy career scenarios.",verified:true},
+  {name:"محمد اسماعيل حسن عياد",date:"2025-07-14",stars:5,text:"موقع مميز يدل على تميز الشركه",verified:true},
+  {name:"محمد اسماعيل حسن عياد",date:"2025-07-14",stars:5,text:"Utopia Pharmaceuticals stands as a shining example of innovation, quality, and commitment in the pharmaceutical industry. With its dedication to improving healthcare and its continuous pursuit of excellence, Utopia has earned a trusted reputation both locally and internationally.",verified:true},
+  {name:"Aya Mohamed Ali Selim",date:"2025-07-14",stars:5,text:"♥️♥️",verified:false},
+  {name:"Aya Mohamed Ali Selim",date:"2025-07-14",stars:5,text:"♥️",verified:false},
+  {name:"Radwa Tarek Ahmad Deraz",date:"2025-07-14",stars:5,text:"wow!",verified:false},
+  {name:"Rehab Maher Saber",date:"2025-07-18",stars:5,text:"Dr. Mahmoud Lashin",verified:false},
+  {name:"Rehab Maher Saber",date:"2025-07-18",stars:5,text:"Dr. Mahmoud Lashin",verified:false},
+  {name:"Rehab Maher Saber",date:"2025-07-18",stars:5,text:"Dr. Ahmed Mekawi",verified:false},
+  {name:"Najya Medhat Mohamed",date:"2025-07-19",stars:3,text:"I hope fruitful learning with you",verified:false},
+  {name:"Nour",date:"2025-07-31",stars:5,text:"Very good",verified:true},
+  {name:"Ganah mohammed",date:"2025-08-17",stars:5,text:"ممتاز",verified:false},
+  {name:"Ola Mohamed Esmail",date:"2025-08-18",stars:5,text:"…..",verified:false},
+  {name:"Mariam ayman",date:"2025-08-19",stars:5,text:"I very happy with the opportunity",verified:false},
+  {name:"Ahmed abdel hamid elgazzar",date:"2025-08-20",stars:5,text:".",verified:false},
+  {name:"Nourhan Abdelmohsen abdel Aal",date:"2025-08-23",stars:5,text:"5",verified:true},
+];
+
+const AV_PALETTES = [
+  {bg:'#ede8fd',fg:'#5340c0'},{bg:'#d8f3e8',fg:'#0e6e45'},
+  {bg:'#fde8df',fg:'#b03a18'},{bg:'#daeaf8',fg:'#165c8a'},
+  {bg:'#fce8f3',fg:'#8c2060'},{bg:'#eaf4d8',fg:'#3a6010'},
+  {bg:'#fdf0d8',fg:'#7a5010'},
+];
+
+function initials(n) {
+  return n.replace(/[^\w\u0600-\u06FF ]/g,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase() || '?';
+}
+
+// Build star distribution
+const dist = {1:0,2:0,3:0,4:0,5:0};
+REVIEWS.forEach(r => dist[r.stars]++);
+const maxD = Math.max(...Object.values(dist));
+const distEl = document.getElementById('dist-bars');
+[5,4,3,2,1].forEach(s => {
+  const w = Math.round(dist[s]/maxD*100);
+  distEl.innerHTML += `<div class="dist-row">
+    <span class="dist-lbl">${s}★</span>
+    <div class="dist-track"><div class="dist-fill" style="width:${w}%"></div></div>
+    <span class="dist-val">${dist[s]}</span>
+  </div>`;
+});
+
+// Build month pills
+const monthMap = {};
+REVIEWS.forEach(r => { const m=r.date.slice(0,7); monthMap[m]=(monthMap[m]||0)+1; });
+const months = Object.keys(monthMap).sort();
+const mNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const stripEl = document.getElementById('month-strip');
+const allPill = document.createElement('span');
+allPill.className = 'month-pill active';
+allPill.innerHTML = `<span class="cnt">${REVIEWS.length}</span>الكل`;
+allPill.onclick = () => { setMonth('',allPill); };
+stripEl.appendChild(allPill);
+months.forEach(m => {
+  const [y,mo] = m.split('-');
+  const pill = document.createElement('span');
+  pill.className = 'month-pill';
+  pill.innerHTML = `<span class="cnt">${monthMap[m]}</span>${mNames[parseInt(mo)-1]} ${y.slice(2)}`;
+  pill.onclick = () => setMonth(m, pill);
+  stripEl.appendChild(pill);
+});
+
+let activeMonth = '';
+let activeStars = 0;
+let searchVal = '';
+let page = 1;
+const PER_PAGE = 24;
+
+function setMonth(m, el) {
+  activeMonth = m;
+  page = 1;
+  document.querySelectorAll('.month-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  applyFilters();
+}
+function setStarFilter(s, el) {
+  activeStars = s;
+  page = 1;
+  document.querySelectorAll('.filt').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  applyFilters();
+}
+
+function applyFilters() {
+  searchVal = document.getElementById('search').value.toLowerCase();
+  render();
+}
+
+function render() {
+  const filtered = REVIEWS.filter(r => {
+    if (activeMonth && !r.date.startsWith(activeMonth)) return false;
+    if (activeStars === 5 && r.stars !== 5) return false;
+    if (activeStars === 4 && r.stars !== 4) return false;
+    if (activeStars === 3 && r.stars !== 3) return false;
+    if (activeStars === 2 && r.stars !== 2) return false;
+    if (activeStars === 1 && r.stars !== 1) return false;
+    if (activeStars === -1 && !r.verified) return false;
+    if (searchVal && !r.name.toLowerCase().includes(searchVal) && !r.text.toLowerCase().includes(searchVal)) return false;
+    return true;
+  });
+
+  const total = filtered.length;
+  const pages = Math.max(1, Math.ceil(total / PER_PAGE));
+  page = Math.min(page, pages);
+  const start = (page - 1) * PER_PAGE;
+  const slice = filtered.slice(start, start + PER_PAGE);
+
+  document.getElementById('result-count').textContent = `${total} ريفيو`;
+
+  const grid = document.getElementById('grid');
+  if (!slice.length) {
+    grid.innerHTML = `<div class="no-results"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>لا توجد نتائج مطابقة</div>`;
+  } else {
+    grid.innerHTML = slice.map((r, i) => {
+      const p = AV_PALETTES[(r.name.charCodeAt(0)||0) % AV_PALETTES.length];
+      const ini = initials(r.name);
+      const stars = '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars);
+      const starsHtml = '<span class="star-gold">' + '★'.repeat(r.stars) + '</span><span class="star-empty">' + '☆'.repeat(5 - r.stars) + '</span>';
+      const isShort = r.text.length < 4 || /^[.\-…,\s]+$/.test(r.text);
+      const delay = (i % PER_PAGE) * 0.025;
+      return `<div class="card" style="animation-delay:${delay}s">
+        <div class="card-top">
+          <div class="av" style="background:${p.bg};color:${p.fg}">${ini}</div>
+          <div class="card-name-wrap">
+            <div class="card-name">${r.name}</div>
+            <div class="card-date">${r.date}</div>
+          </div>
+          ${r.verified ? '<span class="verified-badge"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>موثّق</span>' : ''}
+        </div>
+        <div class="card-stars">${starsHtml}</div>
+        <div class="card-text${isShort?' empty':''}">${isShort ? '— لا توجد تفاصيل —' : r.text}</div>
+      </div>`;
+    }).join('');
+  }
+
+  // Pagination
+  const pgEl = document.getElementById('pagination');
+  if (pages <= 1) { pgEl.innerHTML = ''; return; }
+  pgEl.innerHTML = `
+    <button class="pg-btn" onclick="goPage(${page-1})" ${page<=1?'disabled':''}>← السابق</button>
+    <span class="pg-info">صفحة ${page} من ${pages} &nbsp;(${start+1}–${Math.min(start+PER_PAGE,total)} من ${total})</span>
+    <button class="pg-btn" onclick="goPage(${page+1})" ${page>=pages?'disabled':''}>التالي →</button>
+  `;
+}
+
+function goPage(p) { page = p; render(); window.scrollTo({top:0,behavior:'smooth'}); }
+
+render();
+</script>
+</body>
+</html>
